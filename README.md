@@ -73,42 +73,6 @@ Copy `.env.example` to `.env.local` for local secrets (never commit `.env` or `.
 - `PORT` / `HOST` / `SERVE_STATIC` *(Server runtime, optional)* — Defaults to `8787`, `0.0.0.0` (when `dist/` exists), and `true`.
 
 ---
-
-## Deploying to GitHub & Vercel
-
-### 1. Push to GitHub
-
-`.gitignore` excludes `node_modules/`, `dist/`, `.env*` secrets, `.vercel/`, and `*.tsbuildinfo`:
-
-```bash
-git init
-git add .
-git commit -m "Prepare NEBULA for production deployment"
-git branch -M main
-git remote add origin https://github.com/<your-username>/<your-repo>.git
-git push -u origin main
-```
-
-### 2. Deploy on Vercel
-
-1. Import the GitHub repository in **Vercel** (`New Project`).
-2. Vercel detects [`vercel.json`](./vercel.json) automatically:
-   - **Framework**: `vite`
-   - **Build Command**: `npm run build`
-   - **Output Directory**: `dist`
-   - **Serverless API**: `api/health.mjs`, `api/ai/companion.mjs`, `api/ai/intelligence.mjs`
-3. In **Project Settings → Environment Variables**, optionally add:
-   - `GEMINI_API_KEY` (Server-only)
-   - `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` (if enabling Supabase cloud sync; execute [`supabase/migrations/001_nebula_schema.sql`](./supabase/migrations/001_nebula_schema.sql) in your Supabase SQL Editor first).
-4. Deploy and verify `https://<your-domain>/api/health` returns `{"ok":true,...,"runtime":"vercel-serverless"}`.
-
-### 3. Single-Service Node Deployment (Alternative)
-
-To run outside Vercel using only production Node runtime (`npm start` requires **zero `devDependencies`** after `npm run build`):
-
-```bash
-npm ci
-npm run build
 npm prune --omit=dev
 npm start
 ```
