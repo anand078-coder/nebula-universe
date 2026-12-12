@@ -10,7 +10,7 @@ Every idea, concept, project, discovery, and experience becomes part of a contin
 
 The goal is simple: **Stop treating knowledge as information to store. Start treating it as a universe to explore.**
 
-Experience Nebula Universe: nebulauniverse.vercel.app
+Experience Nebula Universe: https://nebulauniverse.vercel.app
 
 ---
 
