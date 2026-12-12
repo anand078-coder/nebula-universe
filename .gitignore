@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Production build & TypeScript incremental cache
+dist/
+*.tsbuildinfo
+
+# Local environment & secret files (never commit secrets)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.*.local
+!.env.example
+
+# Vercel deployment metadata
+.vercel/
+
+# Logs, caches & OS files
+logs/
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
