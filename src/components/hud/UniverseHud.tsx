@@ -355,7 +355,7 @@ export const UniverseHud = memo(function UniverseHud({
               <p className="text-[10px] tracking-[0.16em] text-slate-400 uppercase">
                 {activeGalaxy
                   ? `${activeGalaxy.designation} · ${activeGalaxy.name}`
-                  : 'Command Centre'}
+                  : 'BY ANAND'}
               </p>
             </div>
           </div>
